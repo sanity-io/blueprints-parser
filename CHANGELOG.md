@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.1](https://github.com/sanity-io/blueprints-parser/compare/v0.5.0...v0.5.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **ci:** publish to npm with trusted publishing ([#21](https://github.com/sanity-io/blueprints-parser/issues/21)) ([3bc999c](https://github.com/sanity-io/blueprints-parser/commit/3bc999c4b3743b8d0fae557374f5b9139e04df0e))
+
 ## [0.5.0](https://github.com/sanity-io/blueprints-parser/compare/v0.4.0...v0.5.0) (2026-08-13)
 
 
