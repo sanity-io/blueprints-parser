@@ -1,6 +1,8 @@
 import {test} from 'node:test'
+import {runInNewContext} from 'node:vm'
 import schemas from '@sanity/blueprints-jsonschemas'
 import Ajv from 'ajv/dist/2020.js'
+import {typeFormat} from '../../src/constants.js'
 import blueprintParserValidator from '../../src/index.js'
 import mocks from '../mocks/all.js'
 
@@ -196,4 +198,27 @@ test('2024-10-01', async (t) => {
       t.assert.ok(ajv.errors, `${name}: JSON Schema validator found an error`)
     }
   }
+})
+
+test('Resource type format', async (t) => {
+  const parseType = (type) => blueprintParserValidator({resources: [{name: 'a', type}]})
+
+  await t.test('refuses a long malformed type quickly', (t) => {
+    for (const end of ['!', '-', '.', '..a']) {
+      const type = `${'a'.repeat(1000)}${end}`
+      // unlike a test timeout, this can stop an expression that is still running
+      const output = runInNewContext('parseType(type)', {parseType, type}, {timeout: 5000})
+      t.assert.strictEqual(output.result, 'validation_errors')
+    }
+  })
+
+  await t.test('accepts the same types as the expression it replaced', (t) => {
+    const replaced = /^[a-zA-Z]([a-zA-Z0-9-_]+\.?)*(?<![-_.])$/
+    let types = ['']
+    for (let length = 0; length <= 6; length++) {
+      const different = types.filter((type) => typeFormat.test(type) !== replaced.test(type))
+      t.assert.deepStrictEqual(different, [])
+      types = types.flatMap((type) => ['a', '1', '-', '_', '.', '!'].map((c) => type + c))
+    }
+  })
 })
