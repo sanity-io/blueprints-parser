@@ -160,6 +160,32 @@ test('Reference resolution', async (t) => {
   }
 })
 
+test('Unique names', async (t) => {
+  for (const list of ['resources', 'parameters', 'outputs']) {
+    // each item has everything that any of the three lists needs
+    const parseNames = (names) =>
+      blueprintParserValidator({
+        [list]: names.map((name) => ({name, type: 'stdin', value: 'a-value'})),
+      })
+
+    await t.test(`${list}: reports every repeated name`, (t) => {
+      const output = parseNames(['a', 'b', 'a', 'c', 'b', 'a'])
+      const message = `All ${list.slice(0, -1)} 'name' properties must be unique, found: `
+      t.assert.deepStrictEqual(
+        output.result === 'validation_errors' && output.errors,
+        ['a', 'b', 'a'].map((name) => ({message: message + name, type: 'duplicate_name'})),
+      )
+    })
+
+    await t.test(`${list}: checks many names quickly`, (t) => {
+      const names = Array.from({length: 200_000}, (_, i) => `name${i}`)
+      // unlike a test timeout, this can stop a check that is still running
+      const output = runInNewContext('parseNames(names)', {parseNames, names}, {timeout: 5000})
+      t.assert.strictEqual(output.result, 'valid')
+    })
+  }
+})
+
 test('2024-10-01', async (t) => {
   const jsonSchema20241001 = schemas['2024-10-01'].sanity.blueprint
 
