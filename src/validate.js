@@ -63,7 +63,7 @@ function resources(resources) {
   }
 
   const errors = []
-  const names = []
+  const names = new Set()
   resources.forEach((resource) => {
     if (!is.object(resource)) {
       errors.push({
@@ -86,7 +86,7 @@ function resources(resources) {
         type: 'invalid_type',
       })
     } else {
-      if (names.includes(name)) {
+      if (names.has(name)) {
         errors.push({
           message: `All resource 'name' properties must be unique, found: ${name}`,
           type: 'duplicate_name',
@@ -98,7 +98,7 @@ function resources(resources) {
           type: 'invalid_format',
         })
       }
-      names.push(name)
+      names.add(name)
     }
 
     if (!is.defined(type)) {
@@ -178,7 +178,7 @@ function parameters(parameters) {
   }
 
   const errors = []
-  const names = []
+  const names = new Set()
   if (parameters.length) {
     parameters.forEach((param) => {
       if (!is.object(param)) {
@@ -202,7 +202,7 @@ function parameters(parameters) {
           type: 'invalid_type',
         })
       } else {
-        if (names.includes(name)) {
+        if (names.has(name)) {
           errors.push({
             message: `All parameter 'name' properties must be unique, found: ${name}`,
             type: 'duplicate_name',
@@ -214,7 +214,7 @@ function parameters(parameters) {
             type: 'invalid_format',
           })
         }
-        names.push(name)
+        names.add(name)
       }
 
       if (!is.defined(type)) {
@@ -257,7 +257,7 @@ function outputs(outputs) {
   }
 
   const errors = []
-  const names = []
+  const names = new Set()
   outputs.forEach((output) => {
     if (!is.object(output)) {
       errors.push({
@@ -280,7 +280,7 @@ function outputs(outputs) {
         type: 'invalid_type',
       })
     } else {
-      if (names.includes(name)) {
+      if (names.has(name)) {
         errors.push({
           message: `All output 'name' properties must be unique, found: ${name}`,
           type: 'duplicate_name',
@@ -292,7 +292,7 @@ function outputs(outputs) {
           type: 'invalid_format',
         })
       }
-      names.push(name)
+      names.add(name)
     }
 
     if (!is.defined(value)) {
