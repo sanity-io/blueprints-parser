@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.2](https://github.com/sanity-io/blueprints-parser/compare/v0.5.1...v0.5.2) (2026-12-30)
+
+
+### Bug Fixes
+
+* check resource types and names in linear time ([#24](https://github.com/sanity-io/blueprints-parser/issues/24)) ([527af4b](https://github.com/sanity-io/blueprints-parser/commit/527af4b82e2ddf764d1b0f29751a430a95a19a22))
+
 ## [0.5.1](https://github.com/sanity-io/blueprints-parser/compare/v0.5.0...v0.5.1) (2026-12-03)
 
 
